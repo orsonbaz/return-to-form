@@ -116,6 +116,7 @@ export interface DailyCheckIn {
 }
 
 export interface DiagnosticProfile {
+  completedOnce?: boolean;
   forearmPinpointLoad: 'untested' | 'none' | 'mild' | 'sharp';
   quadPainLocation: 'untested' | 'thigh-hip' | 'tendon-kneecap' | 'deep-joint';
   neckAffectsForearm: 'untested' | 'no' | 'yes';

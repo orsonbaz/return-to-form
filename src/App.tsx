@@ -4,18 +4,20 @@ import { DashboardView } from './components/DashboardView';
 import { KineticChainMap } from './components/KineticChainMap';
 import { ProgramView } from './components/ProgramView';
 import { AssessmentView } from './components/AssessmentView';
+import { DiagnosticLayer } from './components/DiagnosticLayer';
 import { GuidedSessionModal } from './components/GuidedSessionModal';
 import { Drill } from './types';
 import {
   Activity,
   ClipboardCheck,
   Compass,
+  FlaskConical,
   Layers,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 
-type TabId = 'dashboard' | 'map' | 'program' | 'assessment';
+type TabId = 'diagnostic' | 'dashboard' | 'map' | 'program' | 'assessment';
 
 export function App() {
   const {
@@ -38,7 +40,10 @@ export function App() {
     importStateJSON,
   } = useProgramState();
 
-  const [activeTab, setActiveTab] = useState<TabId>('dashboard');
+  const showDiagnosticTab = !state.diagnostic.completedOnce;
+  const [activeTab, setActiveTab] = useState<TabId>(
+    showDiagnosticTab ? 'diagnostic' : 'dashboard'
+  );
   const [guidedSession, setGuidedSession] = useState<{
     title: string;
     drills: Drill[];
@@ -53,7 +58,28 @@ export function App() {
     setGuidedSession({ title, drills });
   };
 
+  const handleCompleteDiagnostic = () => {
+    updateDiagnostic({ completedOnce: true });
+    setActiveTab('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleReopenDiagnostic = () => {
+    setActiveTab('diagnostic');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navItems: { id: TabId; label: string; mobileLabel: string; icon: React.ReactNode }[] = [
+    ...(showDiagnosticTab || activeTab === 'diagnostic'
+      ? [
+          {
+            id: 'diagnostic' as const,
+            label: 'Diagnostic',
+            mobileLabel: 'Screen',
+            icon: <FlaskConical className="h-4 w-4" />,
+          },
+        ]
+      : []),
     { id: 'dashboard', label: 'Today', mobileLabel: 'Today', icon: <Activity className="h-4 w-4" /> },
     { id: 'map', label: 'Left-Chain Map', mobileLabel: 'Chain', icon: <Compass className="h-4 w-4" /> },
     { id: 'program', label: '12-Week Program', mobileLabel: 'Program', icon: <Layers className="h-4 w-4" /> },
@@ -124,7 +150,11 @@ export function App() {
         </div>
 
         {/* Mobile / Tablet Nav Bar */}
-        <div className="grid grid-cols-4 lg:hidden border-t border-white/8 px-2.5 py-1.5 gap-1.5">
+        <div
+          className={`grid ${
+            navItems.length === 5 ? 'grid-cols-5' : 'grid-cols-4'
+          } lg:hidden border-t border-white/8 px-2 py-1.5 gap-1`}
+        >
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
@@ -148,6 +178,16 @@ export function App() {
 
       {/* Main Content Container */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        {activeTab === 'diagnostic' && (
+          <DiagnosticLayer
+            diagnostic={state.diagnostic}
+            verdict={diagnosticVerdict}
+            onUpdateDiagnostic={updateDiagnostic}
+            onStartTestDrill={openSingleDrill}
+            onFinishToToday={handleCompleteDiagnostic}
+          />
+        )}
+
         {activeTab === 'dashboard' && (
           <DashboardView
             currentPhase={state.currentPhase}
@@ -158,7 +198,6 @@ export function App() {
             assessments={state.assessments}
             streakDays={streakDays}
             adaptiveFlags={adaptiveFlags}
-            diagnosticVerdict={diagnosticVerdict}
             onSetEnvironmentMode={setEnvironmentMode}
             onSetGymWarmupFocus={setGymWarmupFocus}
             onToggleDrillComplete={toggleDrillComplete}
@@ -195,11 +234,9 @@ export function App() {
           <AssessmentView
             assessments={state.assessments}
             latestAssessment={latestAssessment}
-            diagnostic={state.diagnostic}
             diagnosticVerdict={diagnosticVerdict}
-            onUpdateDiagnostic={updateDiagnostic}
             onSaveAssessment={addAssessment}
-            onStartTestDrill={openSingleDrill}
+            onOpenDiagnostic={handleReopenDiagnostic}
           />
         )}
       </main>

@@ -1,6 +1,7 @@
 import { AssessmentRecord, DiagnosticProfile, DiagnosticVerdict, HypothesisScore } from '../types';
 
 export const DEFAULT_DIAGNOSTIC: DiagnosticProfile = {
+  completedOnce: false,
   forearmPinpointLoad: 'untested',
   quadPainLocation: 'untested',
   neckAffectsForearm: 'untested',

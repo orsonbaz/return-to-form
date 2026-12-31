@@ -4,6 +4,7 @@ import { DiagnosticProfile, DiagnosticVerdict, Drill } from '../types';
 import {
   AlertOctagon,
   AlertTriangle,
+  ArrowRight,
   CheckCircle2,
   FlaskConical,
   HelpCircle,
@@ -17,6 +18,7 @@ interface DiagnosticLayerProps {
   verdict: DiagnosticVerdict;
   onUpdateDiagnostic: (patch: Partial<DiagnosticProfile>) => void;
   onStartTestDrill: (drill: Drill) => void;
+  onFinishToToday: () => void;
 }
 
 export const DiagnosticLayer: React.FC<DiagnosticLayerProps> = ({
@@ -24,6 +26,7 @@ export const DiagnosticLayer: React.FC<DiagnosticLayerProps> = ({
   verdict,
   onUpdateDiagnostic,
   onStartTestDrill,
+  onFinishToToday,
 }) => {
   const lowerTestDrill = DRILLS.find((d) => d.id === 'sidelying-left-adductor');
   const upperTestDrill = DRILLS.find((d) => d.id === 'all-fours-belly-lift');
@@ -76,6 +79,31 @@ export const DiagnosticLayer: React.FC<DiagnosticLayerProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* One-Time Setup Header */}
+      <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#141A23] via-[#11151B] to-[#0D1117] p-4 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
+              <FlaskConical className="h-3.5 w-3.5 shrink-0" />
+              ONE-TIME DIAGNOSTIC SCREEN · ~3 MIN
+            </div>
+            <h1 className="mt-2.5 font-serif text-2xl sm:text-3xl font-medium leading-tight text-white">
+              Verify Your Pattern Before Starting
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-400">
+              Test whether your left-sided symptoms fit the Left AIC / Right BC chain—or if a local tendon, bilateral stiffness, or nerve factor needs a different focus. Once done, this tab clears out and you’ll open straight to <strong>Today</strong>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onFinishToToday}
+            className="self-start sm:self-center shrink-0 text-xs font-medium text-zinc-400 hover:text-zinc-200 underline underline-offset-4"
+          >
+            Skip to Today →
+          </button>
+        </div>
+      </div>
+
       {/* Live Diagnostic Verdict Banner */}
       <div className={`rounded-2xl border p-4 sm:p-5 ${bannerTheme.box}`}>
         <div className="flex flex-wrap items-center gap-2">
@@ -385,6 +413,26 @@ export const DiagnosticLayer: React.FC<DiagnosticLayerProps> = ({
             })}
           </div>
         </div>
+      </div>
+
+      {/* Bottom Complete & Proceed CTA */}
+      <div className="rounded-2xl border border-emerald-500/30 bg-[#11151B] p-4 sm:p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="text-sm font-semibold text-white">
+            Ready to start your tailored routine?
+          </div>
+          <p className="text-xs text-zinc-400 mt-0.5">
+            Your diagnostic results are saved locally. You can always re-run this screen anytime from the <strong>Assess</strong> tab.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onFinishToToday}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-black hover:bg-emerald-400 transition-colors shrink-0"
+        >
+          <span>Lock In Baseline &amp; Go to Today</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </div>
     </div>
   );
