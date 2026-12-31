@@ -49,11 +49,11 @@ export function App() {
     setGuidedSession({ title, drills });
   };
 
-  const navItems: { id: TabId; label: string; icon: React.ReactNode }[] = [
-    { id: 'dashboard', label: 'Today', icon: <Activity className="h-4 w-4" /> },
-    { id: 'map', label: 'Left-Chain Map', icon: <Compass className="h-4 w-4" /> },
-    { id: 'program', label: '12-Week Program', icon: <Layers className="h-4 w-4" /> },
-    { id: 'assessment', label: 'Self-Assessment', icon: <ClipboardCheck className="h-4 w-4" /> },
+  const navItems: { id: TabId; label: string; mobileLabel: string; icon: React.ReactNode }[] = [
+    { id: 'dashboard', label: 'Today', mobileLabel: 'Today', icon: <Activity className="h-4 w-4" /> },
+    { id: 'map', label: 'Left-Chain Map', mobileLabel: 'Chain', icon: <Compass className="h-4 w-4" /> },
+    { id: 'program', label: '12-Week Program', mobileLabel: 'Program', icon: <Layers className="h-4 w-4" /> },
+    { id: 'assessment', label: 'Self-Assessment', mobileLabel: 'Assess', icon: <ClipboardCheck className="h-4 w-4" /> },
   ];
 
   return (
@@ -120,21 +120,22 @@ export function App() {
         </div>
 
         {/* Mobile / Tablet Nav Bar */}
-        <div className="flex lg:hidden border-t border-white/8 px-2 py-1.5 overflow-x-auto gap-1">
+        <div className="grid grid-cols-4 lg:hidden border-t border-white/8 px-2.5 py-1.5 gap-1.5">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex-1 min-w-[92px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[11px] font-semibold transition-all ${
+                className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-lg px-2 py-2 text-[11px] font-semibold transition-all ${
                   active
-                    ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35'
-                    : 'text-zinc-400'
+                    ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/35'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 {item.icon}
-                <span className="truncate">{item.label}</span>
+                <span className="sm:hidden">{item.mobileLabel}</span>
+                <span className="hidden sm:inline whitespace-nowrap">{item.label}</span>
               </button>
             );
           })}

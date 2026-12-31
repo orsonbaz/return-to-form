@@ -43,28 +43,28 @@ export const KineticChainMap: React.FC<KineticChainMapProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#141921] via-[#11151B] to-[#0E1217] p-6">
+      <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#141921] via-[#11151B] to-[#0E1217] p-4 sm:p-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium tracking-wide text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              LEFT AIC / RIGHT BC KINETIC CASCADE
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-mono tracking-wide text-emerald-300">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              LEFT AIC / RIGHT BC CASCADE
             </div>
-            <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
+            <h2 className="mt-2.5 font-serif text-2xl font-medium leading-snug tracking-tight text-white md:text-3xl">
               Why All 5 Issues Are Connected on Your Left Side
             </h2>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              You don’t have five separate injuries. You have one asymmetrical pressure &amp; alignment pattern: an offline{' '}
-              <span className="text-emerald-300 font-medium">left adductor</span> tips your pelvis forward, gripping your{' '}
-              <span className="text-sky-300 font-medium">lower back</span>, dumping squat shear into your{' '}
-              <span className="text-amber-300 font-medium">left quad</span>, flaring your left ribcage into your{' '}
-              <span className="text-purple-300 font-medium">left trap</span>, and starving your left shoulder of rotation—so your{' '}
-              <span className="text-rose-300 font-medium">left forearm</span> takes the final hit.
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
+              You don’t have five separate injuries. One asymmetrical alignment pattern links your{' '}
+              <span className="text-emerald-300 font-medium">left adductor</span>,{' '}
+              <span className="text-sky-300 font-medium">lower back</span>,{' '}
+              <span className="text-amber-300 font-medium">left quad</span>,{' '}
+              <span className="text-purple-300 font-medium">left trap</span>, and{' '}
+              <span className="text-rose-300 font-medium">left forearm</span>. Tap any node below to inspect the chain.
             </p>
           </div>
 
           {/* Interactive Posture State Switcher */}
-          <div className="flex shrink-0 rounded-xl border border-white/10 bg-black/40 p-1">
+          <div className="grid grid-cols-2 sm:inline-flex shrink-0 rounded-xl border border-white/10 bg-black/40 p-1">
             <button
               onClick={() => setMode('compensated')}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
@@ -92,13 +92,23 @@ export const KineticChainMap: React.FC<KineticChainMapProps> = ({
       {/* Main Split: Interactive Anatomical Map + Diagnostic Dossier */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: Interactive SVG Diagram */}
-        <div className="lg:col-span-5 lg:sticky lg:top-20 rounded-2xl border border-white/10 bg-[#11151B] p-5 flex flex-col items-center relative overflow-hidden">
-          <div className="w-full flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
-            <span>Right Side</span>
-            <span className={isComp ? 'text-rose-300' : 'text-emerald-300'}>
-              {isComp ? 'Anterior View · Asymmetrical Bias' : 'Anterior View · Stacked Neutral'}
-            </span>
-            <span className="text-emerald-400/90">Left Side (Yours)</span>
+        <div className="lg:col-span-5 lg:sticky lg:top-20 rounded-2xl border border-white/10 bg-[#11151B] p-4 sm:p-5 flex flex-col items-center relative overflow-hidden">
+          <div className="w-full space-y-2 mb-2">
+            <div className="flex justify-center">
+              <span
+                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider ${
+                  isComp
+                    ? 'border-rose-400/30 bg-rose-500/10 text-rose-300'
+                    : 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
+                }`}
+              >
+                {isComp ? 'Anterior View · Asymmetrical Bias' : 'Anterior View · Stacked Neutral'}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-1">
+              <span>← Right Side</span>
+              <span className="text-emerald-400/90">Left Side (Yours) →</span>
+            </div>
           </div>
 
           <svg

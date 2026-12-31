@@ -81,16 +81,16 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="rounded-2xl border border-white/10 bg-[#11151B] p-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 text-xs font-mono text-sky-300">
-          <ClipboardCheck className="h-3.5 w-3.5" />
-          TEST → DRILL → RETEST ENGINE
+      <div className="rounded-2xl border border-white/10 bg-[#11151B] p-4 sm:p-6">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 text-[11px] font-mono text-sky-300">
+          <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
+          TEST → DRILL → RETEST
         </div>
-        <h2 className="mt-2 font-serif text-2xl font-medium text-white">
-          Biomechanical Self-Assessment &amp; Weekly Reassessment
+        <h2 className="mt-2.5 font-serif text-2xl font-medium leading-snug text-white">
+          Biomechanical Self-Assessment
         </h2>
         <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-400">
-          Just like Conor Harris’s weekly check-ins, never guess whether your drills are working. Measure your Left vs. Right hip internal rotation, shoulder internal rotation, and heels-elevated squat response before and after Phase 1–3 sessions.
+          Measure Left vs. Right hip internal rotation, shoulder internal rotation, and heels-elevated squat response before and after Phase 1–3 sessions so your routine adapts automatically.
         </p>
       </div>
 
@@ -142,8 +142,8 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
         </div>
 
         {/* Right: Interactive Assessment Input Form */}
-        <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-5 rounded-2xl border border-white/10 bg-[#11151B] p-6">
-          <div className="flex items-center justify-between">
+        <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-5 rounded-2xl border border-white/10 bg-[#11151B] p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-serif text-xl font-medium text-white">
               Log Your Measurements
             </h3>
@@ -154,10 +154,10 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
 
           {/* 1. Hip Internal Rotation */}
           <div className="rounded-xl border border-white/8 bg-black/25 p-4 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
               <span className="text-sm font-medium text-white">1. Seated Hip Internal Rotation</span>
               <span
-                className={`font-mono text-xs px-2 py-0.5 rounded ${
+                className={`self-start sm:self-auto font-mono text-xs px-2 py-0.5 rounded ${
                   hipDelta >= 10
                     ? 'bg-amber-500/20 text-amber-300'
                     : 'bg-emerald-500/20 text-emerald-300'
@@ -200,10 +200,10 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
 
           {/* 2. Shoulder Internal Rotation */}
           <div className="rounded-xl border border-white/8 bg-black/25 p-4 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
               <span className="text-sm font-medium text-white">2. Supine 90/90 Shoulder Internal Rotation</span>
               <span
-                className={`font-mono text-xs px-2 py-0.5 rounded ${
+                className={`self-start sm:self-auto font-mono text-xs px-2 py-0.5 rounded ${
                   shoulderDelta >= 12
                     ? 'bg-rose-500/20 text-rose-300'
                     : 'bg-emerald-500/20 text-emerald-300'

@@ -80,14 +80,14 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
       </div>
 
       {/* Phase Overview Card */}
-      <div className="rounded-2xl border border-white/10 bg-[#11151B] p-6">
+      <div className="rounded-2xl border border-white/10 bg-[#11151B] p-4 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              {phaseInfo.weeks} · {phaseDrills.length} Core Drills · ~{totalPhaseMinutes} Min Total
+            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-300">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>{phaseInfo.weeks} · {phaseDrills.length} Drills · ~{totalPhaseMinutes} Min</span>
             </div>
-            <h2 className="mt-1.5 font-serif text-2xl font-medium text-white">
+            <h2 className="mt-2 font-serif text-xl sm:text-2xl font-medium leading-snug text-white">
               {phaseInfo.title}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-zinc-300">
@@ -95,20 +95,20 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
             {viewingPhase !== activePhase && (
               <button
                 onClick={() => onSetActivePhase(viewingPhase)}
-                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 transition-colors"
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 transition-colors text-center"
               >
                 Set as My Active Phase
               </button>
             )}
             <button
               onClick={() => onStartGuidedPlaylist(phaseInfo.title, phaseDrills)}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-black hover:bg-emerald-400 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-black hover:bg-emerald-400 transition-colors"
             >
-              <Play className="h-3.5 w-3.5 fill-current" />
+              <Play className="h-3.5 w-3.5 fill-current shrink-0" />
               Run Full Phase {viewingPhase} Routine
             </button>
           </div>
@@ -146,8 +146,8 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
               }`}
             >
               {/* Card Header Row */}
-              <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3.5 min-w-0">
+              <div className="flex flex-col gap-3.5 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3 min-w-0 flex-1">
                   <button
                     onClick={() => onToggleDrillComplete(drill.id, drill.durationMinutes)}
                     className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors ${
@@ -160,29 +160,29 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                     <Check className="h-3.5 w-3.5 stroke-[3]" />
                   </button>
 
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11px] text-zinc-500">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-mono text-[11px] text-emerald-400/90">
                         0{index + 1}
                       </span>
-                      <span className="rounded bg-white/8 px-2 py-0.5 text-[11px] font-medium text-zinc-300">
+                      <span className="text-[11px] font-medium text-zinc-400">
                         {drill.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400">
-                        <Clock className="h-3 w-3" />
-                        {drill.durationMinutes} min · {drill.sets} × {drill.repsOrBreaths}
                       </span>
                     </div>
 
                     <button
                       onClick={() => setExpandedId(isExpanded ? null : drill.id)}
-                      className="mt-1 text-left font-medium text-base text-white hover:text-emerald-200 transition-colors"
+                      className="mt-1 block text-left font-medium text-[15px] sm:text-base leading-snug text-white hover:text-emerald-200 transition-colors"
                     >
                       {drill.name}
                     </button>
-                    <p className="text-xs text-zinc-400 mt-0.5">{drill.subtitle}</p>
 
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-zinc-400">
+                      <Clock className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                      <span>{drill.durationMinutes} min · {drill.sets} sets × {drill.repsOrBreaths}</span>
+                    </div>
+
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {drill.targetSymptoms.map((s) => (
                         <span
                           key={s}
@@ -195,19 +195,20 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0 pl-9 sm:pl-0">
+                <div className="flex items-center gap-2 shrink-0 sm:pl-2">
                   <button
                     onClick={() => onStartGuidedSingle(drill)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500 hover:text-black transition-colors"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 px-4 py-2.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500 hover:text-black transition-colors"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
-                    Guided
+                    Start Guided
                   </button>
                   <button
                     onClick={() => setExpandedId(isExpanded ? null : drill.id)}
-                    className="rounded-xl border border-white/10 bg-white/5 p-2 text-zinc-400 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-medium text-zinc-300 hover:text-white"
                     aria-label="Toggle drill details"
                   >
+                    <span className="sm:hidden">{isExpanded ? 'Hide' : 'Details'}</span>
                     {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                   </button>
                 </div>
@@ -215,10 +216,10 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
 
               {/* Expanded Coaching Detail */}
               {isExpanded && (
-                <div className="border-t border-white/8 bg-[#0D1117]/70 p-5">
+                <div className="border-t border-white/8 bg-[#0D1117]/70 p-4 sm:p-5">
                   <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                    <div className="lg:col-span-4 space-y-3">
-                      <DrillIllustration type={drill.visualType} />
+                    <div className="lg:col-span-5 space-y-3">
+                      <DrillIllustration type={drill.visualType} drillName={drill.name} />
                       <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.06] p-3">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-rose-300">
                           <ShieldCheck className="h-3.5 w-3.5" />
@@ -230,7 +231,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="lg:col-span-8 space-y-4">
+                    <div className="lg:col-span-7 space-y-4">
                       <div>
                         <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-300">
                           Why This Drill Targets Your Left Side

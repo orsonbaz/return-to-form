@@ -126,60 +126,60 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Hero Card */}
-      <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#141A23] via-[#11151B] to-[#0D1117] p-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#141A23] via-[#11151B] to-[#0D1117] p-4 sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-mono text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              {phaseInfo.weeks.toUpperCase()} · {phaseInfo.title.toUpperCase()}
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>PHASE {phaseInfo.id} · {phaseInfo.weeks.toUpperCase()}</span>
             </div>
-            <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-3 font-serif text-2xl font-medium leading-tight tracking-tight text-white sm:text-4xl">
               Movement is Space. Reset Your Left Chain.
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-              Personalized biomechanics protocol modeled on Conor Harris’s <em>Return to Form</em> methodology—designed specifically to unwind your{' '}
-              <span className="text-zinc-200">left adductor → lower back → left quad → left trap → left forearm</span> cascade.
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              Tailored to your{' '}
+              <span className="text-zinc-200">left adductor → lower back → left quad → left trap → left forearm</span> cascade using Conor Harris’s 3-phase framework.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 onClick={() =>
                   onStartGuidedPlaylist(`Today's ${phaseInfo.title} Stack`, todayDrills)
                 }
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-black hover:bg-emerald-400 transition-colors"
               >
-                <Play className="h-4 w-4 fill-current" />
-                Start Today’s Guided Reset (~{todayDrills.reduce((s, d) => s + d.durationMinutes, 0)} min)
+                <Play className="h-4 w-4 fill-current shrink-0" />
+                <span>Start Today’s Reset (~{todayDrills.reduce((s, d) => s + d.durationMinutes, 0)} min)</span>
               </button>
               <button
                 onClick={() => onNavigateTab('map')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/10 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-zinc-200 hover:bg-white/10 transition-colors"
               >
-                Explore Left-Chain Map
-                <ArrowRight className="h-4 w-4" />
+                <span>Explore Left-Chain Map</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
             </div>
           </div>
 
           {/* Right: Live Daily Progress Stats */}
-          <div className="grid grid-cols-3 gap-3 shrink-0 lg:w-[320px]">
-            <div className="rounded-xl border border-white/10 bg-black/35 p-3.5 text-center">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0 lg:w-[320px]">
+            <div className="rounded-xl border border-white/10 bg-black/35 p-3 text-center">
               <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                 Today
               </div>
-              <div className="mt-1 font-mono text-2xl font-bold text-emerald-300">
+              <div className="mt-1 font-mono text-xl sm:text-2xl font-bold text-emerald-300">
                 {progressPct}%
               </div>
-              <div className="mt-0.5 text-[11px] text-zinc-500">
-                {completedInPhaseCount}/{todayDrills.length} drills
+              <div className="mt-0.5 text-[11px] text-zinc-500 whitespace-nowrap">
+                {completedInPhaseCount}/{todayDrills.length} done
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-black/35 p-3.5 text-center">
+            <div className="rounded-xl border border-white/10 bg-black/35 p-3 text-center">
               <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                 Streak
               </div>
-              <div className="mt-1 flex items-center justify-center gap-1 font-mono text-2xl font-bold text-amber-300">
-                <Flame className="h-5 w-5" />
+              <div className="mt-1 flex items-center justify-center gap-1 font-mono text-xl sm:text-2xl font-bold text-amber-300">
+                <Flame className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
                 {streakDays}
               </div>
               <div className="mt-0.5 text-[11px] text-zinc-500">
@@ -187,11 +187,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-black/35 p-3.5 text-center">
+            <div className="rounded-xl border border-white/10 bg-black/35 p-3 text-center">
               <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                 Hip IR Gap
               </div>
-              <div className="mt-1 font-mono text-2xl font-bold text-sky-300">
+              <div className="mt-1 font-mono text-xl sm:text-2xl font-bold text-sky-300">
                 {latestAssessment
                   ? `${Math.abs(latestAssessment.rightHipIR - latestAssessment.leftHipIR)}°`
                   : '—'}
@@ -205,57 +205,57 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Quick-Launch SOS / Primer Cards */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Forearm Flare-Up SOS */}
-        <div className="rounded-2xl border border-rose-500/30 bg-gradient-to-br from-rose-500/[0.09] to-[#11151B] p-5 flex flex-col justify-between gap-4">
+        <div className="rounded-2xl border border-rose-500/30 bg-gradient-to-br from-rose-500/[0.09] to-[#11151B] p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div>
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 border border-rose-400/30 px-2.5 py-0.5 text-[11px] font-mono text-rose-200">
-                <ShieldAlert className="h-3.5 w-3.5" />
-                PRIORITY RELIEF · ZERO GRIPPING
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 border border-rose-400/30 px-2.5 py-0.5 text-[10px] font-mono text-rose-200">
+                <ShieldAlert className="h-3 w-3 shrink-0" />
+                PRIORITY · ZERO GRIP
               </span>
               <span className="font-mono text-xs text-rose-200/80">~9 min</span>
             </div>
-            <h3 className="mt-2.5 font-serif text-xl font-medium text-white">
+            <h3 className="mt-2.5 font-serif text-lg sm:text-xl font-medium leading-snug text-white">
               Left Forearm &amp; Trap Flare-Up SOS
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-              Run this when your left forearm feels inflamed or tight from desk work or lifting. Unloads the left ribcage, turns off the left upper trap, and restores left shoulder internal rotation without putting a single pound of load on your wrist.
+            <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+              Unloads the left ribcage, turns off the left upper trap, and restores left shoulder internal rotation with zero wrist or grip load.
             </p>
           </div>
           <button
             onClick={() =>
               onStartGuidedPlaylist('Left Forearm & Trap Flare-Up SOS', forearmSOSDrills)
             }
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500/20 border border-rose-400/40 px-4 py-2.5 text-xs font-semibold text-rose-100 hover:bg-rose-500 hover:text-black transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500/20 border border-rose-400/40 px-4 py-2.5 text-xs font-semibold text-rose-100 hover:bg-rose-500 hover:text-black transition-colors"
           >
-            <Play className="h-3.5 w-3.5 fill-current" />
-            Launch Forearm SOS Sequence ({forearmSOSDrills.length} drills)
+            <Play className="h-3.5 w-3.5 fill-current shrink-0" />
+            Launch Forearm SOS ({forearmSOSDrills.length} drills)
           </button>
         </div>
 
         {/* Pre-Squat Left-Chain Primer */}
-        <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.08] to-[#11151B] p-5 flex flex-col justify-between gap-4">
+        <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.08] to-[#11151B] p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div>
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-mono text-amber-200">
-                <Zap className="h-3.5 w-3.5" />
-                PRE-SQUAT PRIMER · TEST &amp; RETEST
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-2.5 py-0.5 text-[10px] font-mono text-amber-200">
+                <Zap className="h-3 w-3 shrink-0" />
+                PRE-SQUAT PRIMER
               </span>
               <span className="font-mono text-xs text-amber-200/80">~8 min</span>
             </div>
-            <h3 className="mt-2.5 font-serif text-xl font-medium text-white">
+            <h3 className="mt-2.5 font-serif text-lg sm:text-xl font-medium leading-snug text-white">
               Pain-Free Squat Left-Adductor Primer
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-              Do this right before lower-body sessions. Fires your dormant left adductor, pulls the left hip into true internal rotation, and resets squat center-of-mass back into your left heel so your left quad stops taking shear.
+            <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+              Wakes up your dormant left adductor, unlocks left hip internal rotation, and shifts squat weight back into your left heel to unload your left quad.
             </p>
           </div>
           <button
             onClick={() =>
               onStartGuidedPlaylist('Pre-Squat Left-Adductor Primer', preSquatDrills)
             }
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500/20 border border-amber-400/40 px-4 py-2.5 text-xs font-semibold text-amber-100 hover:bg-amber-500 hover:text-black transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500/20 border border-amber-400/40 px-4 py-2.5 text-xs font-semibold text-amber-100 hover:bg-amber-500 hover:text-black transition-colors"
           >
-            <Play className="h-3.5 w-3.5 fill-current" />
+            <Play className="h-3.5 w-3.5 fill-current shrink-0" />
             Launch Pre-Squat Primer ({preSquatDrills.length} drills)
           </button>
         </div>
@@ -284,22 +284,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </button>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {todayDrills.map((drill) => {
                 const done = todayLog.completedDrillIds.includes(drill.id);
                 return (
                   <div
                     key={drill.id}
-                    className={`flex items-center justify-between gap-3 rounded-xl border p-3.5 transition-all ${
+                    className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border p-3.5 transition-all ${
                       done
                         ? 'border-emerald-500/35 bg-emerald-500/[0.06]'
                         : 'border-white/8 bg-black/25 hover:border-white/15'
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-start gap-3 min-w-0">
                       <button
                         onClick={() => onToggleDrillComplete(drill.id, drill.durationMinutes)}
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                           done
                             ? 'border-emerald-400 bg-emerald-500 text-black'
                             : 'border-white/25 bg-black/40 text-transparent hover:border-emerald-400/60'
@@ -308,26 +308,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       >
                         <Check className="h-3.5 w-3.5 stroke-[3]" />
                       </button>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <div
-                          className={`text-sm font-medium truncate ${
+                          className={`text-sm font-medium leading-snug ${
                             done ? 'text-emerald-200 line-through opacity-80' : 'text-white'
                           }`}
                         >
                           {drill.name}
                         </div>
-                        <div className="text-xs text-zinc-400">
-                          {drill.sets} × {drill.repsOrBreaths} · {drill.durationMinutes} min
+                        <div className="mt-1 text-xs text-zinc-400">
+                          {drill.sets} sets · {drill.repsOrBreaths} · {drill.durationMinutes} min
                         </div>
                       </div>
                     </div>
 
                     <button
                       onClick={() => onStartGuidedSingle(drill)}
-                      className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-emerald-400/40 hover:bg-emerald-400/15 hover:text-emerald-200 transition-colors"
+                      className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-emerald-400/40 hover:bg-emerald-400/15 hover:text-emerald-200 transition-colors"
                     >
                       <Play className="h-3 w-3 fill-current" />
-                      Guide
+                      Start Guided
                     </button>
                   </div>
                 );
@@ -336,11 +336,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Adaptive Coaching Flags */}
-          <div className="rounded-2xl border border-white/10 bg-[#11151B] p-5">
-            <div className="flex items-center justify-between mb-3.5">
+          <div className="rounded-2xl border border-white/10 bg-[#11151B] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Activity className="h-4 w-4 text-emerald-400" />
-                Live Coaching Signals (Adapted to Your Metrics)
+                <Activity className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Live Coaching Signals</span>
               </div>
               <button
                 onClick={() => onNavigateTab('assessment')}
@@ -350,7 +350,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </button>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {adaptiveFlags.map((flag) => {
                 const style =
                   flag.severity === 'high'
@@ -364,28 +364,28 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                 return (
                   <div key={flag.id} className={`rounded-xl border p-3.5 ${style}`}>
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="space-y-1">
+                        <div className="flex items-start gap-1.5 text-xs font-semibold leading-snug text-white">
                           {flag.severity === 'positive' ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           ) : (
                             <AlertTriangle
-                              className={`h-3.5 w-3.5 ${
+                              className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
                                 flag.severity === 'high' ? 'text-rose-400' : 'text-amber-400'
                               }`}
                             />
                           )}
-                          {flag.title}
+                          <span>{flag.title}</span>
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                        <p className="text-xs leading-relaxed text-zinc-300">
                           {flag.detail}
                         </p>
                       </div>
                       {targetDrill && (
                         <button
                           onClick={() => onStartGuidedSingle(targetDrill)}
-                          className="shrink-0 rounded-lg bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-white/20"
+                          className="w-full sm:w-auto shrink-0 rounded-lg bg-white/10 px-3 py-2 text-xs font-medium text-white hover:bg-white/20 text-center"
                         >
                           Do Drill
                         </button>

@@ -187,16 +187,16 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-5">
       <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col rounded-2xl border border-white/15 bg-[#10141A] shadow-2xl overflow-hidden">
         {/* Top Session Bar */}
-        <div className="shrink-0 flex items-center justify-between border-b border-white/10 bg-[#0C1015] px-5 py-3.5">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-mono text-xs text-emerald-300 shrink-0">
-              {drillIdx + 1} / {drills.length}
+        <div className="shrink-0 flex items-start sm:items-center justify-between gap-3 border-b border-white/10 bg-[#0C1015] px-4 sm:px-5 py-3.5">
+          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+            <span className="mt-0.5 sm:mt-0 rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-mono text-[11px] text-emerald-300 shrink-0">
+              {drillIdx + 1}/{drills.length}
             </span>
-            <div className="truncate">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 truncate">
                 {title}
               </div>
-              <h3 className="truncate text-base font-semibold text-white">
+              <h3 className="text-sm sm:text-base font-semibold leading-snug text-white">
                 {drill.name}
               </h3>
             </div>
@@ -245,7 +245,7 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
         <div className="flex-1 min-h-0 overflow-y-auto grid grid-cols-1 gap-5 p-5 md:grid-cols-12">
           {/* Left Column: Visual + Breathing Pacer / Timer */}
           <div className="md:col-span-5 space-y-4">
-            <DrillIllustration type={drill.visualType} />
+            <DrillIllustration type={drill.visualType} drillName={drill.name} />
 
             {/* Forearm Safe Callout */}
             <div className="rounded-xl border border-rose-500/30 bg-rose-500/[0.07] p-3.5">
@@ -418,13 +418,13 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
         </div>
 
         {/* Footer Action Bar */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0C1015] px-5 py-3.5">
-          <div className="text-xs text-zinc-400">
+        <div className="shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-white/10 bg-[#0C1015] px-4 sm:px-5 py-3.5">
+          <div className="text-[11px] sm:text-xs text-zinc-400">
             Move gently — biomechanics resets work at 3–5/10 effort, never forced straining.
           </div>
           <button
             onClick={handleCompleteAndAdvance}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400 transition-colors shrink-0"
           >
             <CheckCircle2 className="h-4 w-4" />
             {drillIdx < drills.length - 1 ? 'Log Complete & Next Drill' : 'Complete & Finish Session'}
