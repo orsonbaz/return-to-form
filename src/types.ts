@@ -1,5 +1,9 @@
 export type PhaseId = 1 | 2 | 3;
 
+export type EnvironmentMode = 'home' | 'gym';
+
+export type GymWarmupFocus = 'lower' | 'upper' | 'full';
+
 export type SymptomKey =
   | 'leftForearm'
   | 'leftQuad'
@@ -65,6 +69,9 @@ export interface Drill {
   shouldFeel: string[];
   avoidCues: string[];
   forearmSafeMod: string;
+  homeSetup: string;
+  gymWarmupDose: string;
+  gymWarmupCue: string;
   breathing?: BreathingPattern;
   isDailyReset?: boolean;
   isPreSquat?: boolean;
@@ -110,6 +117,8 @@ export interface DailyCheckIn {
 
 export interface AppState {
   currentPhase: PhaseId;
+  environmentMode: EnvironmentMode;
+  gymWarmupFocus: GymWarmupFocus;
   startDate: string;
   assessments: AssessmentRecord[];
   dailyLogs: Record<string, DailyCheckIn>; // keyed by YYYY-MM-DD

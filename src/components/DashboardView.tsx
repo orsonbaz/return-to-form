@@ -1,7 +1,15 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { DRILLS, PHASES, SYMPTOM_META } from '../data/biomechanics';
+import { DRILLS, GYM_WARMUP_PRESETS, PHASES, SYMPTOM_META } from '../data/biomechanics';
 import { AdaptiveCoachFlag } from '../hooks/useProgramState';
-import { AssessmentRecord, DailyCheckIn, Drill, PhaseId, SymptomKey } from '../types';
+import {
+  AssessmentRecord,
+  DailyCheckIn,
+  Drill,
+  EnvironmentMode,
+  GymWarmupFocus,
+  PhaseId,
+  SymptomKey,
+} from '../types';
 import {
   Activity,
   AlertTriangle,
@@ -9,8 +17,10 @@ import {
   Check,
   CheckCircle2,
   Download,
+  Dumbbell,
   Flame,
   HeartPulse,
+  Home,
   Play,
   ShieldAlert,
   Sparkles,
@@ -20,11 +30,15 @@ import {
 
 interface DashboardViewProps {
   currentPhase: PhaseId;
+  environmentMode: EnvironmentMode;
+  gymWarmupFocus: GymWarmupFocus;
   todayLog: DailyCheckIn;
   dailyLogs: Record<string, DailyCheckIn>;
   assessments: AssessmentRecord[];
   streakDays: number;
   adaptiveFlags: AdaptiveCoachFlag[];
+  onSetEnvironmentMode: (mode: EnvironmentMode) => void;
+  onSetGymWarmupFocus: (focus: GymWarmupFocus) => void;
   onToggleDrillComplete: (drillId: string, minutes: number) => void;
   onUpdateTodaySymptoms: (
     patch: Partial<Record<SymptomKey, number>>,
@@ -39,11 +53,15 @@ interface DashboardViewProps {
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
   currentPhase,
+  environmentMode,
+  gymWarmupFocus,
   todayLog,
   dailyLogs,
   assessments,
   streakDays,
   adaptiveFlags,
+  onSetEnvironmentMode,
+  onSetGymWarmupFocus,
   onToggleDrillComplete,
   onUpdateTodaySymptoms,
   onStartGuidedSingle,
@@ -56,13 +74,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [importStatus, setImportStatus] = useState<string | null>(null);
 
   const phaseInfo = PHASES.find((p) => p.id === currentPhase) || PHASES[0];
+  const activeGymPreset =
+    GYM_WARMUP_PRESETS.find((p) => p.id === gymWarmupFocus) || GYM_WARMUP_PRESETS[0];
 
   const todayDrills = useMemo(() => {
-    if (currentPhase === 1) {
-      return DRILLS.filter((d) => d.phase === 1);
+    if (environmentMode === 'gym') {
+      return activeGymPreset.drillIds
+        .map((id) => DRILLS.find((d) => d.id === id))
+        .filter(Boolean) as Drill[];
     }
     return DRILLS.filter((d) => d.phase === currentPhase);
-  }, [currentPhase]);
+  }, [currentPhase, environmentMode, activeGymPreset]);
+
+  const isGym = environmentMode === 'gym';
+  const sessionMinutes = isGym
+    ? activeGymPreset.durationMin
+    : todayDrills.reduce((s, d) => s + d.durationMinutes, 0);
 
   const forearmSOSDrills = useMemo(
     () => DRILLS.filter((d) => d.isForearmSOS),
@@ -125,30 +152,127 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Environment Mode Bar: At Home vs Gym Warmup */}
+      <div className="rounded-2xl border border-white/10 bg-[#11151B] p-2">
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onSetEnvironmentMode('home')}
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-left transition-all ${
+              !isGym
+                ? 'bg-emerald-500/20 text-emerald-100 ring-1 ring-emerald-400/45'
+                : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200'
+            }`}
+          >
+            <Home className={`h-4 w-4 shrink-0 ${!isGym ? 'text-emerald-300' : 'text-zinc-500'}`} />
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-semibold leading-tight">At Home</div>
+              <div className="text-[10px] sm:text-[11px] opacity-75 leading-tight">
+                No ball · Small space
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSetEnvironmentMode('gym')}
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-left transition-all ${
+              isGym
+                ? 'bg-sky-500/20 text-sky-100 ring-1 ring-sky-400/45'
+                : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200'
+            }`}
+          >
+            <Dumbbell className={`h-4 w-4 shrink-0 ${isGym ? 'text-sky-300' : 'text-zinc-500'}`} />
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-semibold leading-tight">Gym Warmup</div>
+              <div className="text-[10px] sm:text-[11px] opacity-75 leading-tight">
+                Fast 7–8m pre-lift
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
       {/* Top Hero Card */}
       <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#141A23] via-[#11151B] to-[#0D1117] p-4 sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-mono ${
+                isGym
+                  ? 'border-sky-400/30 bg-sky-400/10 text-sky-300'
+                  : 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300'
+              }`}
+            >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>PHASE {phaseInfo.id} · {phaseInfo.weeks.toUpperCase()}</span>
+              <span>
+                {isGym
+                  ? `GYM WARMUP · ${activeGymPreset.shortLabel.toUpperCase()}`
+                  : `AT HOME · PHASE ${phaseInfo.id} (${phaseInfo.weeks.toUpperCase()})`}
+              </span>
             </div>
+
             <h1 className="mt-3 font-serif text-2xl font-medium leading-tight tracking-tight text-white sm:text-4xl">
-              Movement is Space. Reset Your Left Chain.
+              {isGym
+                ? `${activeGymPreset.label} (~${activeGymPreset.durationMin} min)`
+                : 'Movement is Space. Reset Your Left Chain.'}
             </h1>
+
             <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-              Tailored to your{' '}
-              <span className="text-zinc-200">left adductor → lower back → left quad → left trap → left forearm</span> cascade using Conor Harris’s 3-phase framework.
+              {isGym ? (
+                activeGymPreset.tagline
+              ) : (
+                <>
+                  Zero-equipment small-space routine (uses only a <span className="text-zinc-200">folded pillow, bath towel, wall/bed edge &amp; 2 books</span> — no ball needed) targeting your left adductor → low back → left quad → left trap → left forearm chain.
+                </>
+              )}
             </p>
+
+            {/* Gym Focus Selector Pills */}
+            {isGym && (
+              <div className="mt-3.5 grid grid-cols-3 gap-1.5 sm:inline-flex sm:flex-wrap">
+                {GYM_WARMUP_PRESETS.map((preset) => {
+                  const active = preset.id === gymWarmupFocus;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => onSetGymWarmupFocus(preset.id)}
+                      className={`rounded-lg border px-2.5 py-2 text-[11px] sm:text-xs font-semibold transition-all ${
+                        active
+                          ? 'border-sky-400/50 bg-sky-500/20 text-sky-100'
+                          : 'border-white/10 bg-black/30 text-zinc-400 hover:text-zinc-200'
+                      }`}
+                    >
+                      {preset.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 onClick={() =>
-                  onStartGuidedPlaylist(`Today's ${phaseInfo.title} Stack`, todayDrills)
+                  onStartGuidedPlaylist(
+                    isGym
+                      ? `Gym ${activeGymPreset.label}`
+                      : `At-Home ${phaseInfo.title}`,
+                    todayDrills
+                  )
                 }
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-black hover:bg-emerald-400 transition-colors"
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-black transition-colors ${
+                  isGym
+                    ? 'bg-sky-400 hover:bg-sky-300'
+                    : 'bg-emerald-500 hover:bg-emerald-400'
+                }`}
               >
                 <Play className="h-4 w-4 fill-current shrink-0" />
-                <span>Start Today’s Reset (~{todayDrills.reduce((s, d) => s + d.durationMinutes, 0)} min)</span>
+                <span>
+                  {isGym
+                    ? `Start ${activeGymPreset.shortLabel} Warmup (~${sessionMinutes} min)`
+                    : `Start At-Home Reset (~${sessionMinutes} min)`}
+                </span>
               </button>
               <button
                 onClick={() => onNavigateTab('map')}
@@ -266,14 +390,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Left: Today's Routine Checklist & Adaptive Coaching Flags */}
         <div className="lg:col-span-7 space-y-6">
           {/* Today's Drills */}
-          <div className="rounded-2xl border border-white/10 bg-[#11151B] p-5">
-            <div className="flex items-center justify-between mb-4">
+          <div className="rounded-2xl border border-white/10 bg-[#11151B] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h2 className="font-serif text-xl font-medium text-white">
-                  Today’s Routine Checklist
+                  {isGym ? `${activeGymPreset.label} Flow` : 'At-Home Small-Space Checklist'}
                 </h2>
                 <p className="text-xs text-zinc-400">
-                  {phaseInfo.title} · Check off as you go or click Guided for breath pacing
+                  {isGym
+                    ? 'Fast priming doses right before your working sets — don’t fatigue yourself'
+                    : `${phaseInfo.title} · Zero ball or gym gear required`}
                 </p>
               </div>
               <button
@@ -296,7 +422,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         : 'border-white/8 bg-black/25 hover:border-white/15'
                     }`}
                   >
-                    <div className="flex items-start gap-3 min-w-0">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
                       <button
                         onClick={() => onToggleDrillComplete(drill.id, drill.durationMinutes)}
                         className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors ${
@@ -316,8 +442,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         >
                           {drill.name}
                         </div>
-                        <div className="mt-1 text-xs text-zinc-400">
-                          {drill.sets} sets · {drill.repsOrBreaths} · {drill.durationMinutes} min
+                        <div className="mt-1 text-xs font-medium text-zinc-300">
+                          {isGym
+                            ? drill.gymWarmupDose
+                            : `${drill.sets} sets · ${drill.repsOrBreaths} · ${drill.durationMinutes} min`}
+                        </div>
+                        <div
+                          className={`mt-1.5 text-[11px] leading-relaxed ${
+                            isGym ? 'text-sky-300/85' : 'text-emerald-300/80'
+                          }`}
+                        >
+                          {isGym ? drill.gymWarmupCue : drill.homeSetup}
                         </div>
                       </div>
                     </div>

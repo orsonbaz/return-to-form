@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AppState, AssessmentRecord, DailyCheckIn, PhaseId, SymptomKey } from '../types';
+import {
+  AppState,
+  AssessmentRecord,
+  DailyCheckIn,
+  EnvironmentMode,
+  GymWarmupFocus,
+  PhaseId,
+  SymptomKey,
+} from '../types';
 
 const STORAGE_KEY = 'rtf_personal_biomechanics_v1';
 
@@ -23,6 +31,8 @@ function createInitialState(): AppState {
   const today = getTodayISO();
   return {
     currentPhase: 1,
+    environmentMode: 'home',
+    gymWarmupFocus: 'lower',
     startDate: today,
     soundEnabled: true,
     assessments: [
@@ -71,7 +81,11 @@ export function useProgramState() {
       if (raw) {
         const parsed = JSON.parse(raw) as AppState;
         if (parsed && parsed.currentPhase && parsed.dailyLogs) {
-          return parsed;
+          return {
+            ...parsed,
+            environmentMode: parsed.environmentMode || 'home',
+            gymWarmupFocus: parsed.gymWarmupFocus || 'lower',
+          };
         }
       }
     } catch {
@@ -193,6 +207,14 @@ export function useProgramState() {
 
   const setCurrentPhase = (phase: PhaseId) => {
     setState((prev) => ({ ...prev, currentPhase: phase }));
+  };
+
+  const setEnvironmentMode = (environmentMode: EnvironmentMode) => {
+    setState((prev) => ({ ...prev, environmentMode }));
+  };
+
+  const setGymWarmupFocus = (gymWarmupFocus: GymWarmupFocus) => {
+    setState((prev) => ({ ...prev, gymWarmupFocus }));
   };
 
   const toggleSound = () => {
@@ -336,6 +358,8 @@ export function useProgramState() {
     streakDays,
     adaptiveFlags,
     setCurrentPhase,
+    setEnvironmentMode,
+    setGymWarmupFocus,
     toggleSound,
     toggleDrillComplete,
     markDrillComplete,

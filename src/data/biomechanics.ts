@@ -206,7 +206,7 @@ export const DRILLS: Drill[] = [
   {
     id: '90-90-hip-lift',
     phase: 1,
-    name: '90/90 Hip Lift with Ball Squeeze & Long Exhale',
+    name: '90/90 Hip Lift with Pillow Squeeze & Long Exhale',
     subtitle: 'The cornerstone Conor Harris / PRI global reset for ribcage-pelvis stack',
     category: 'Respiration & Stack',
     durationMinutes: 4,
@@ -217,7 +217,7 @@ export const DRILLS: Drill[] = [
     whyForYou:
       'Instantly shuts off your gripping lower back and left upper trap by restoring posterior pelvic tilt and dropping your flared left lower ribs, while gently firing both your left hamstring and left adductor.',
     setupSteps: [
-      'Lie on your back with feet flat on a wall, hips and knees bent to 90°. Place a soft yoga block, foam roller, or folded pillow between your knees.',
+      'Lie on your back with feet flat on a wall (or heels resting on the edge of your bed/couch in a tight room), hips and knees bent to 90°. Place a folded pillow or rolled-up hoodie between your knees (no ball needed).',
       'Drag your heels gently DOWN the wall (without moving your feet) until you feel the backs of your thighs (especially LEFT hamstring) engage and your tailbone curls 1 inch off the floor—keep your lower back completely flat and relaxed.',
       'Lightly squeeze the block between your knees (about 30% effort—do not clench) to wake up your left inner thigh.',
       'Reach both arms gently toward the ceiling (or keep forearms resting on your lower ribs if your left forearm feels sensitive) so your shoulder blades wrap slightly around your ribs.',
@@ -235,6 +235,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Keep hands open and completely relaxed (no gripping a balloon if holding it irritates your forearm—use pursed-lip exhale instead).',
+    homeSetup:
+      'Zero gear · Small space: Rest heels on your bed/couch edge or a clear strip of bedroom wall, and squeeze a folded pillow or rolled hoodie between your knees.',
+    gymWarmupDose: '1 priming set × 4 slow breaths (~90 sec)',
+    gymWarmupCue:
+      'Run on a gym turf mat with feet on a weight bench or wall + foam roller between knees right before touching any weights.',
     breathing: {
       inhaleSec: 4,
       exhaleSec: 6,
@@ -279,6 +284,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Rest your left arm gently on a pillow in front of your chest with palm open—zero weight through the left wrist or forearm.',
+    homeSetup:
+      'Zero gear · Small space: Do this directly on a rug, mat, or even a firm mattress using a regular bed pillow between your knees and a rolled bath towel under your right waist.',
+    gymWarmupDose: '1–2 priming sets × 4 breaths (Left side only · ~2 min)',
+    gymWarmupCue:
+      'Fast pre-squat switch-on: lie on a gym mat with a yoga block or rolled sweatshirt between knees—immediately wakes up your left adductor before loading.',
     breathing: {
       inhaleSec: 4,
       exhaleSec: 6,
@@ -323,6 +333,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'CRITICAL FOR YOU: Perform this resting on your forearms/elbows (sphinx-quadruped on a yoga mat or bench) with palms face-up or neutral, completely bypassing left wrist extension & forearm flexor load.',
+    homeSetup:
+      'Zero gear · Small space: Fold a bath towel or couch cushion under your elbows on a 4×3 ft floor spot—zero equipment needed.',
+    gymWarmupDose: '1 priming set × 5 breaths (~90 sec)',
+    gymWarmupCue:
+      'Rest elbows on a folded turf mat or padded bench right before upper-body work to open your left upper back and turn off your left trap.',
     breathing: {
       inhaleSec: 4,
       exhaleSec: 6,
@@ -367,6 +382,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Zero grip load. If nerve glide feels zingy/sharp (>3/10), reduce shoulder IR angle by 10° and simply breathe softly at a pain-free angle.',
+    homeSetup:
+      'Zero gear · Small space: Lie on your bedroom floor or rug with one folded hand towel under your left elbow—fits in a single body length.',
+    gymWarmupDose: '1 set × 6 slow reps + 3 breaths (~2 min)',
+    gymWarmupCue:
+      'Essential before ANY upper-body gym session: use a folded gym towel under your left elbow on a mat to unlock left shoulder IR before gripping bars.',
     breathing: {
       inhaleSec: 4,
       exhaleSec: 6,
@@ -411,6 +431,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Bodyweight only—arms reach forward empty-handed with soft fingers so your left forearm gets zero load.',
+    homeSetup:
+      'Zero gear · Small space: Use a narrow strip of door/wall and stand your heels on two matching hardcover books or a tightly rolled bath towel.',
+    gymWarmupDose: '1–2 warmup sets × 5 slow reps (~2 min)',
+    gymWarmupCue:
+      'Use a gym squat wedge or two 10 lb plates under your heels against a pillar/wall as your final squat groove check before stepping under load.',
     isDailyReset: false,
     isPreSquat: true,
   },
@@ -448,6 +473,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'No weights needed. If using fingertips on a wall for balance, keep touch feather-light with neutral wrist.',
+    homeSetup:
+      'Zero gear · Small space: Stand next to any bedroom wall, closet door, or dresser—takes less than 2×2 ft of standing room.',
+    gymWarmupDose: '2 quick sets × 4 breaths (Left leg · ~2 min)',
+    gymWarmupCue:
+      'Best standing pre-squat primer on the gym floor: stand next to the squat rack upright to lock in left hip internal rotation before your warm-up sets.',
     breathing: {
       inhaleSec: 4,
       exhaleSec: 6,
@@ -490,6 +520,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Double win: holding a light kettlebell/dumbbell in your RIGHT hand only both restores left hip internal rotation AND gives your left forearm 100% rest!',
+    homeSetup:
+      'Zero gear · Small space: Do bodyweight reaching your right hand toward your left shin, or hold a filled 1L water bottle / loaded backpack in your RIGHT hand only.',
+    gymWarmupDose: '2 priming sets × 6 slow reps (Light KB in R hand · ~2.5 min)',
+    gymWarmupCue:
+      'Grab a light 15–25 lb kettlebell in your RIGHT hand only right next to the rack to groove left hip internal rotation & hamstring load before squats or deadlifts.',
   },
   {
     id: 'copenhagen-short-lever',
@@ -522,6 +557,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       '100% left-forearm free! Because you lie on your RIGHT forearm, your left arm rests relaxed along your left hip.',
+    homeSetup:
+      'Zero gear · Small space: Rest your left inner knee on the sturdy edge of a couch or low bed frame—or if space is super tight, lie on the floor and squeeze a thick folded pillow hard between knees for 3×20s.',
+    gymWarmupDose: '2 priming holds × 15–20 sec (Left side top · ~2 min)',
+    gymWarmupCue:
+      'Use any flat weight bench right before squatting—20 seconds of left adductor tension immediately stabilizes your left knee track for your working sets.',
   },
   {
     id: 'foam-roller-wall-slide',
@@ -553,6 +593,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Place a soft towel over the foam roller if direct pressure on the left forearm muscle belly feels tender; keep wrists dead-straight and fingers open.',
+    homeSetup:
+      'Zero gear · Small space: No foam roller needed! Place a folded smooth hand towel (or wear long sleeves) against a closed door or wall and slide the pinky edges of your forearms upward.',
+    gymWarmupDose: '2 priming sets × 6 slow reps (~2 min)',
+    gymWarmupCue:
+      'Grab a gym foam roller at any wall right before pressing or pulling to fire your left serratus and keep your left upper trap quiet.',
     isForearmSOS: true,
   },
   {
@@ -585,6 +630,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Use a Zercher cradle (weight resting in the crooks of your elbows, palms relaxed) or a backpack worn on the front of your torso—100% zero grip strain on your left forearm.',
+    homeSetup:
+      'Zero gear · Small space: Heels on 2 thick books or rolled towel, hugging a pillow or lightly loaded backpack in your elbows—needs only standing space.',
+    gymWarmupDose: '2 warmup sets × 6 tempo reps (~2.5 min)',
+    gymWarmupCue:
+      'Stand on a squat wedge or 10 lb plates and cradle a light kettlebell/plate in your elbow crooks (Zercher) to groove smooth, quad-pain-free depth before barbell squats.',
   },
 
   // ===================== PHASE 3 =====================
@@ -617,6 +667,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Cross-arm front rack (bar resting on front delts, arms crossed lightly on top) or padded Zercher hold completely eliminates wrist extension and forearm flexor strain.',
+    homeSetup:
+      'Zero gear · Small space: Wear a loaded backpack on your chest (front-hug) with heels on thick books for slow 3-1-1 tempo reps.',
+    gymWarmupDose: '2 ramp-up sets × 5 reps (Empty bar / light Zercher · ~3 min)',
+    gymWarmupCue:
+      'Use this directly as your first 2 barbell ramp-up sets with heels on plates and cross-arm front rack or padded Zercher hold.',
   },
   {
     id: 'left-rfess-contralateral',
@@ -648,6 +703,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'When training the left front leg, the weight is held solely in your RIGHT hand—zero load on the left forearm. When switching legs, use a lifting strap on the left hand or do bodyweight tempo reps.',
+    homeSetup:
+      'Zero gear · Small space: Bodyweight tempo reps (3s down) or hold a heavy backpack/water jug in your RIGHT hand only while left leg is in front.',
+    gymWarmupDose: '1–2 priming sets × 6 reps (Light DB in R hand · ~2 min)',
+    gymWarmupCue:
+      'Quick unilateral groove check before heavy lower-body work—keeps weight strictly in the right hand when left leg is forward.',
   },
   {
     id: 'left-landmine-press',
@@ -679,6 +739,11 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Keep your left wrist stacked straight over the forearm bone and push via the heel of your palm (open/soft fingers) rather than clenching.',
+    homeSetup:
+      'Zero gear · Small space: Do a half-kneeling isometric wall press at a 45° upward angle against a doorframe/wall using the heel of your open left palm.',
+    gymWarmupDose: '1–2 light sets × 8 reps (Empty landmine bar · ~2 min)',
+    gymWarmupCue:
+      'Empty-bar landmine press right before bench/overhead day—wakes up left upward scapular rotation while keeping left upper trap off.',
   },
   {
     id: 'strap-assisted-row',
@@ -709,6 +774,62 @@ export const DRILLS: Drill[] = [
     ],
     forearmSafeMod:
       'Use a wrist cuff / figure-8 strap attached above the wrist so your fingers can stay completely relaxed throughout all 10 reps.',
+    homeSetup:
+      'Zero gear · Small space: Hook a sturdy bath towel around a closed doorknob or banister, wrap it around your left wrist/forearm (open fingers!), and do gentle isometric mid-back pulls.',
+    gymWarmupDose: '1–2 light activation sets × 8 reps (Wrist cuff/strap · ~2 min)',
+    gymWarmupCue:
+      'Clip an ankle/wrist cuff onto a low cable stack right before back/pull workouts so your mid-back fires cleanly with zero left forearm gripping.',
+  },
+];
+
+export interface GymWarmupPreset {
+  id: 'lower' | 'upper' | 'full';
+  label: string;
+  shortLabel: string;
+  durationMin: number;
+  tagline: string;
+  drillIds: string[];
+}
+
+export const GYM_WARMUP_PRESETS: GymWarmupPreset[] = [
+  {
+    id: 'lower',
+    label: 'Lower / Squat Warmup',
+    shortLabel: 'Lower / Squat',
+    durationMin: 8,
+    tagline: 'Wake up left adductor, open left hip IR, and groove heels-elevated squat depth before hitting the rack.',
+    drillIds: [
+      'sidelying-left-adductor',
+      'standing-left-hip-shift',
+      'copenhagen-short-lever',
+      'heels-elevated-goblet-shift',
+    ],
+  },
+  {
+    id: 'upper',
+    label: 'Upper / Forearm-Safe Warmup',
+    shortLabel: 'Upper / Pull',
+    durationMin: 7,
+    tagline: 'Open left posterior ribcage, quiet left upper trap, unlock left shoulder IR, and prime mid-back with zero forearm grip.',
+    drillIds: [
+      'all-fours-belly-lift',
+      'supine-shoulder-ir-offload',
+      'foam-roller-wall-slide',
+      'strap-assisted-row',
+    ],
+  },
+  {
+    id: 'full',
+    label: 'Full-Body Express Warmup',
+    shortLabel: 'Full Body',
+    durationMin: 8,
+    tagline: 'Fast 4-drill stack covering ribcage-pelvis reset, left hip IR, left serratus, and clean squat mechanics.',
+    drillIds: [
+      '90-90-hip-lift',
+      'standing-left-hip-shift',
+      'foam-roller-wall-slide',
+      'heels-elevated-goblet-shift',
+    ],
   },
 ];
 

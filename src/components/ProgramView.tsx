@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DRILLS, PHASES, SYMPTOM_META } from '../data/biomechanics';
-import { Drill, PhaseId } from '../types';
+import { Drill, EnvironmentMode, PhaseId } from '../types';
 import { DrillIllustration } from './DrillIllustration';
 import {
   Check,
@@ -8,6 +8,8 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Dumbbell,
+  Home,
   Play,
   ShieldCheck,
   Sparkles,
@@ -15,8 +17,10 @@ import {
 
 interface ProgramViewProps {
   activePhase: PhaseId;
+  environmentMode: EnvironmentMode;
   completedTodayIds: string[];
   onSetActivePhase: (phase: PhaseId) => void;
+  onSetEnvironmentMode: (mode: EnvironmentMode) => void;
   onToggleDrillComplete: (drillId: string, minutes: number) => void;
   onStartGuidedSingle: (drill: Drill) => void;
   onStartGuidedPlaylist: (title: string, drills: Drill[]) => void;
@@ -24,8 +28,10 @@ interface ProgramViewProps {
 
 export const ProgramView: React.FC<ProgramViewProps> = ({
   activePhase,
+  environmentMode,
   completedTodayIds,
   onSetActivePhase,
+  onSetEnvironmentMode,
   onToggleDrillComplete,
   onStartGuidedSingle,
   onStartGuidedPlaylist,
@@ -36,9 +42,38 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
   const phaseInfo = PHASES.find((p) => p.id === viewingPhase) || PHASES[0];
   const phaseDrills = DRILLS.filter((d) => d.phase === viewingPhase);
   const totalPhaseMinutes = phaseDrills.reduce((sum, d) => sum + d.durationMinutes, 0);
+  const isGym = environmentMode === 'gym';
 
   return (
     <div className="space-y-6">
+      {/* Mode Switcher */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-white/10 bg-[#11151B] p-3">
+        <div className="text-xs text-zinc-400 px-1">
+          Showing <strong className="text-white">{isGym ? 'Gym Warmup' : 'At-Home (No Gear)'}</strong> cues for all 3 phases:
+        </div>
+        <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-white/10 bg-black/40 p-1 gap-1">
+          <button
+            type="button"
+            onClick={() => onSetEnvironmentMode('home')}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+              !isGym ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40' : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <Home className="h-3.5 w-3.5" />
+            At Home
+          </button>
+          <button
+            type="button"
+            onClick={() => onSetEnvironmentMode('gym')}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+              isGym ? 'bg-sky-500/20 text-sky-200 ring-1 ring-sky-400/40' : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <Dumbbell className="h-3.5 w-3.5" />
+            Gym Warmup
+          </button>
+        </div>
+      </div>
       {/* 3-Phase Stepper */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {PHASES.map((phase) => {
@@ -220,6 +255,25 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                   <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                     <div className="lg:col-span-5 space-y-3">
                       <DrillIllustration type={drill.visualType} drillName={drill.name} />
+                      <div
+                        className={`rounded-xl border p-3 ${
+                          isGym
+                            ? 'border-sky-500/30 bg-sky-500/[0.07]'
+                            : 'border-emerald-500/25 bg-emerald-500/[0.06]'
+                        }`}
+                      >
+                        <div
+                          className={`flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider ${
+                            isGym ? 'text-sky-300' : 'text-emerald-300'
+                          }`}
+                        >
+                          {isGym ? <Dumbbell className="h-3.5 w-3.5" /> : <Home className="h-3.5 w-3.5" />}
+                          {isGym ? `Gym Warmup · ${drill.gymWarmupDose}` : 'At-Home Small-Space Setup'}
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-zinc-200">
+                          {isGym ? drill.gymWarmupCue : drill.homeSetup}
+                        </p>
+                      </div>
                       <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.06] p-3">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-rose-300">
                           <ShieldCheck className="h-3.5 w-3.5" />

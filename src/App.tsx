@@ -25,6 +25,8 @@ export function App() {
     streakDays,
     adaptiveFlags,
     setCurrentPhase,
+    setEnvironmentMode,
+    setGymWarmupFocus,
     toggleSound,
     toggleDrillComplete,
     markDrillComplete,
@@ -147,11 +149,15 @@ export function App() {
         {activeTab === 'dashboard' && (
           <DashboardView
             currentPhase={state.currentPhase}
+            environmentMode={state.environmentMode}
+            gymWarmupFocus={state.gymWarmupFocus}
             todayLog={todayLog}
             dailyLogs={state.dailyLogs}
             assessments={state.assessments}
             streakDays={streakDays}
             adaptiveFlags={adaptiveFlags}
+            onSetEnvironmentMode={setEnvironmentMode}
+            onSetGymWarmupFocus={setGymWarmupFocus}
             onToggleDrillComplete={toggleDrillComplete}
             onUpdateTodaySymptoms={updateTodaySymptoms}
             onStartGuidedSingle={openSingleDrill}
@@ -172,8 +178,10 @@ export function App() {
         {activeTab === 'program' && (
           <ProgramView
             activePhase={state.currentPhase}
+            environmentMode={state.environmentMode}
             completedTodayIds={todayLog.completedDrillIds}
             onSetActivePhase={setCurrentPhase}
+            onSetEnvironmentMode={setEnvironmentMode}
             onToggleDrillComplete={toggleDrillComplete}
             onStartGuidedSingle={openSingleDrill}
             onStartGuidedPlaylist={openPlaylist}
@@ -194,6 +202,7 @@ export function App() {
         <GuidedSessionModal
           title={guidedSession.title}
           drills={guidedSession.drills}
+          environmentMode={state.environmentMode}
           soundEnabled={state.soundEnabled}
           onToggleSound={toggleSound}
           onCompleteDrill={markDrillComplete}

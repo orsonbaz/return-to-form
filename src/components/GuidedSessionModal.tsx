@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Drill } from '../types';
+import { Drill, EnvironmentMode } from '../types';
 import { SYMPTOM_META } from '../data/biomechanics';
 import { DrillIllustration } from './DrillIllustration';
 import {
   AlertCircle,
   CheckCircle2,
   ChevronRight,
+  Dumbbell,
+  Home,
   Pause,
   Play,
   RotateCcw,
@@ -19,6 +21,7 @@ import {
 interface GuidedSessionModalProps {
   title: string;
   drills: Drill[];
+  environmentMode: EnvironmentMode;
   initialIndex?: number;
   soundEnabled: boolean;
   onToggleSound: () => void;
@@ -53,12 +56,14 @@ function playTone(freq: number, duration = 0.14) {
 export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
   title,
   drills,
+  environmentMode,
   initialIndex = 0,
   soundEnabled,
   onToggleSound,
   onCompleteDrill,
   onClose,
 }) => {
+  const isGym = environmentMode === 'gym';
   const [drillIdx, setDrillIdx] = useState(initialIndex);
   const drill = drills[drillIdx] || drills[0];
 
@@ -246,6 +251,27 @@ export const GuidedSessionModal: React.FC<GuidedSessionModalProps> = ({
           {/* Left Column: Visual + Breathing Pacer / Timer */}
           <div className="md:col-span-5 space-y-4">
             <DrillIllustration type={drill.visualType} drillName={drill.name} />
+
+            {/* At-Home vs Gym Warmup Context Cue */}
+            <div
+              className={`rounded-xl border p-3.5 ${
+                isGym
+                  ? 'border-sky-500/30 bg-sky-500/[0.08]'
+                  : 'border-emerald-500/30 bg-emerald-500/[0.07]'
+              }`}
+            >
+              <div
+                className={`flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider ${
+                  isGym ? 'text-sky-300' : 'text-emerald-300'
+                }`}
+              >
+                {isGym ? <Dumbbell className="h-3.5 w-3.5" /> : <Home className="h-3.5 w-3.5" />}
+                {isGym ? `Gym Warmup · ${drill.gymWarmupDose}` : 'At-Home Setup (No Gear)'}
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-200">
+                {isGym ? drill.gymWarmupCue : drill.homeSetup}
+              </p>
+            </div>
 
             {/* Forearm Safe Callout */}
             <div className="rounded-xl border border-rose-500/30 bg-rose-500/[0.07] p-3.5">
