@@ -1,0 +1,117 @@
+export type PhaseId = 1 | 2 | 3;
+
+export type SymptomKey =
+  | 'leftForearm'
+  | 'leftQuad'
+  | 'leftAdductor'
+  | 'lowerBack'
+  | 'leftTrap';
+
+export interface ChainNode {
+  id: string;
+  symptomKey: SymptomKey;
+  label: string;
+  shortLabel: string;
+  role: 'root' | 'bridge' | 'symptom' | 'priority';
+  severityDefault: number; // 0-10
+  x: number; // SVG coords on 320x520 viewBox
+  y: number;
+  summary: string;
+  biomechanics: string;
+  whyLocalFails: string;
+  upstreamLink: string;
+  downstreamEffect: string;
+  targetDrills: string[];
+}
+
+export interface BreathingPattern {
+  inhaleSec: number;
+  exhaleSec: number;
+  pauseSec: number;
+  breathsPerSet: number;
+  cueInhale: string;
+  cueExhale: string;
+  cuePause: string;
+}
+
+export type DrillVisualType =
+  | 'ninety-ninety'
+  | 'sidelying-adductor'
+  | 'all-fours-reach'
+  | 'supine-shoulder-ir'
+  | 'wall-squat'
+  | 'standing-hip-shift'
+  | 'staggered-rdl'
+  | 'copenhagen'
+  | 'wall-slide'
+  | 'goblet-squat'
+  | 'split-squat'
+  | 'landmine-press'
+  | 'cable-row';
+
+export interface Drill {
+  id: string;
+  phase: PhaseId;
+  name: string;
+  subtitle: string;
+  category: 'Respiration & Stack' | 'Left Adductor & Hip IR' | 'Ribcage & Scapula' | 'Forearm & Shoulder Offload' | 'Squat & Load Integration';
+  durationMinutes: number;
+  sets: number;
+  repsOrBreaths: string;
+  visualType: DrillVisualType;
+  targetSymptoms: SymptomKey[];
+  whyForYou: string;
+  setupSteps: string[];
+  shouldFeel: string[];
+  avoidCues: string[];
+  forearmSafeMod: string;
+  breathing?: BreathingPattern;
+  isDailyReset?: boolean;
+  isPreSquat?: boolean;
+  isForearmSOS?: boolean;
+}
+
+export interface PhaseInfo {
+  id: PhaseId;
+  weeks: string;
+  title: string;
+  tagline: string;
+  objective: string;
+  progressionCriteria: string[];
+  accentColor: string;
+}
+
+export interface AssessmentRecord {
+  id: string;
+  date: string; // ISO date YYYY-MM-DD
+  weekNumber: number;
+  leftHipIR: number; // degrees (ideal ~35-45)
+  rightHipIR: number;
+  leftShoulderIR: number; // degrees (ideal ~60-70)
+  rightShoulderIR: number;
+  leftSLR: number; // active straight leg raise degrees (ideal ~70-80)
+  rightSLR: number;
+  ribFlare: 'flared-left' | 'wide-bilateral' | 'neutral-stacked';
+  flatSquatQuadPain: number; // 0-10
+  heelsUpSquatQuadPain: number; // 0-10
+  forearmPain: number; // 0-10
+  symptoms: Record<SymptomKey, number>; // 0-10 (note: for leftAdductor, higher = more dormant/disconnected)
+  notes: string;
+}
+
+export interface DailyCheckIn {
+  date: string; // YYYY-MM-DD
+  completedDrillIds: string[];
+  symptoms: Record<SymptomKey, number>;
+  squatPainNote?: string;
+  forearmTrigger?: string;
+  sessionMinutes: number;
+}
+
+export interface AppState {
+  currentPhase: PhaseId;
+  startDate: string;
+  assessments: AssessmentRecord[];
+  dailyLogs: Record<string, DailyCheckIn>; // keyed by YYYY-MM-DD
+  soundEnabled: boolean;
+}
