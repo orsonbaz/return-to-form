@@ -4,6 +4,7 @@ import { AdaptiveCoachFlag } from '../hooks/useProgramState';
 import {
   AssessmentRecord,
   DailyCheckIn,
+  DiagnosticVerdict,
   Drill,
   EnvironmentMode,
   GymWarmupFocus,
@@ -19,6 +20,7 @@ import {
   Download,
   Dumbbell,
   Flame,
+  FlaskConical,
   HeartPulse,
   Home,
   Play,
@@ -37,6 +39,7 @@ interface DashboardViewProps {
   assessments: AssessmentRecord[];
   streakDays: number;
   adaptiveFlags: AdaptiveCoachFlag[];
+  diagnosticVerdict: DiagnosticVerdict;
   onSetEnvironmentMode: (mode: EnvironmentMode) => void;
   onSetGymWarmupFocus: (focus: GymWarmupFocus) => void;
   onToggleDrillComplete: (drillId: string, minutes: number) => void;
@@ -60,6 +63,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   assessments,
   streakDays,
   adaptiveFlags,
+  diagnosticVerdict,
   onSetEnvironmentMode,
   onSetGymWarmupFocus,
   onToggleDrillComplete,
@@ -324,6 +328,56 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Diagnostic Layer Status Strip */}
+      <div
+        className={`rounded-2xl border p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${
+          diagnosticVerdict.overallStatus === 'clinical-caution' ||
+          diagnosticVerdict.overallStatus === 'challenged'
+            ? 'border-rose-500/40 bg-rose-500/[0.08]'
+            : diagnosticVerdict.overallStatus === 'mixed'
+              ? 'border-amber-500/35 bg-amber-500/[0.07]'
+              : diagnosticVerdict.overallStatus === 'confirmed'
+                ? 'border-emerald-500/30 bg-emerald-500/[0.06]'
+                : 'border-sky-500/30 bg-sky-500/[0.06]'
+        }`}
+      >
+        <div className="flex items-start gap-3">
+          <FlaskConical
+            className={`h-4 w-4 shrink-0 mt-0.5 ${
+              diagnosticVerdict.overallStatus === 'clinical-caution' ||
+              diagnosticVerdict.overallStatus === 'challenged'
+                ? 'text-rose-300'
+                : diagnosticVerdict.overallStatus === 'confirmed'
+                  ? 'text-emerald-300'
+                  : 'text-sky-300'
+            }`}
+          />
+          <div>
+            <div className="text-xs font-semibold text-white">
+              Diagnostic Layer: {diagnosticVerdict.headline}
+            </div>
+            <p className="mt-0.5 text-xs leading-relaxed text-zinc-300">
+              Top match: <strong>{diagnosticVerdict.hypotheses[0]?.title}</strong> ({diagnosticVerdict.hypotheses[0]?.confidence}%).{' '}
+              {diagnosticVerdict.overallStatus === 'unverified'
+                ? 'Run the 3-min differential screen to confirm or rule out local tendon / nerve / inverted patterns.'
+                : 'Review competing hypotheses anytime in the Assess tab.'}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigateTab('assessment')}
+          className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
+        >
+          <span>
+            {diagnosticVerdict.overallStatus === 'unverified'
+              ? 'Verify Assumptions'
+              : 'Open Diagnostic'}
+          </span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
       </div>
 
       {/* Quick-Launch SOS / Primer Cards */}

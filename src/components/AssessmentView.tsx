@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
 import { SELF_TEST_GUIDES, SYMPTOM_META } from '../data/biomechanics';
-import { AssessmentRecord, SymptomKey } from '../types';
-import { getTodayISO } from '../hooks/useProgramState';
 import {
-  Activity,
+  AssessmentRecord,
+  DiagnosticProfile,
+  DiagnosticVerdict,
+  Drill,
+  SymptomKey,
+} from '../types';
+import { getTodayISO } from '../hooks/useProgramState';
+import { DiagnosticLayer } from './DiagnosticLayer';
+import {
   CheckCircle2,
   ClipboardCheck,
+  FlaskConical,
   HelpCircle,
   Save,
   TrendingUp,
@@ -14,14 +21,23 @@ import {
 interface AssessmentViewProps {
   assessments: AssessmentRecord[];
   latestAssessment: AssessmentRecord | null;
+  diagnostic: DiagnosticProfile;
+  diagnosticVerdict: DiagnosticVerdict;
+  onUpdateDiagnostic: (patch: Partial<DiagnosticProfile>) => void;
   onSaveAssessment: (record: Omit<AssessmentRecord, 'id'>) => void;
+  onStartTestDrill: (drill: Drill) => void;
 }
 
 export const AssessmentView: React.FC<AssessmentViewProps> = ({
   assessments,
   latestAssessment,
+  diagnostic,
+  diagnosticVerdict,
+  onUpdateDiagnostic,
   onSaveAssessment,
+  onStartTestDrill,
 }) => {
+  const [subTab, setSubTab] = useState<'diagnostic' | 'rom'>('diagnostic');
   const [openGuideId, setOpenGuideId] = useState<string | null>('hip-ir');
   const [savedToast, setSavedToast] = useState(false);
 
@@ -80,21 +96,61 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+      {/* Header + Sub-Tab Switcher */}
       <div className="rounded-2xl border border-white/10 bg-[#11151B] p-4 sm:p-6">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 text-[11px] font-mono text-sky-300">
-          <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
-          TEST → DRILL → RETEST
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 text-[11px] font-mono text-sky-300">
+              <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
+              DIAGNOSTIC &amp; RETEST ENGINE
+            </div>
+            <h2 className="mt-2.5 font-serif text-2xl font-medium leading-snug text-white">
+              Verify Assumptions &amp; Track ROM
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-400">
+              Don’t blindly trust the Left-AIC hypothesis. Run the Differential Diagnostic to test competing explanations (local tendinopathy, bilateral stiffness, cervical nerve tension), and log Left vs. Right ROM weekly.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:inline-flex shrink-0 rounded-xl border border-white/10 bg-black/40 p-1 gap-1">
+            <button
+              type="button"
+              onClick={() => setSubTab('diagnostic')}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
+                subTab === 'diagnostic'
+                  ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <FlaskConical className="h-3.5 w-3.5" />
+              Differential Check
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('rom')}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
+                subTab === 'rom'
+                  ? 'bg-sky-500/20 text-sky-200 ring-1 ring-sky-400/40'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <ClipboardCheck className="h-3.5 w-3.5" />
+              ROM &amp; Weekly Log
+            </button>
+          </div>
         </div>
-        <h2 className="mt-2.5 font-serif text-2xl font-medium leading-snug text-white">
-          Biomechanical Self-Assessment
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-400">
-          Measure Left vs. Right hip internal rotation, shoulder internal rotation, and heels-elevated squat response before and after Phase 1–3 sessions so your routine adapts automatically.
-        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {subTab === 'diagnostic' ? (
+        <DiagnosticLayer
+          diagnostic={diagnostic}
+          verdict={diagnosticVerdict}
+          onUpdateDiagnostic={onUpdateDiagnostic}
+          onStartTestDrill={onStartTestDrill}
+        />
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Guided How-To Test Cards */}
         <div className="lg:col-span-5 space-y-3">
           <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 px-1">
@@ -460,6 +516,8 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
           </table>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };

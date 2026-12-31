@@ -24,7 +24,9 @@ export function App() {
     latestAssessment,
     streakDays,
     adaptiveFlags,
+    diagnosticVerdict,
     setCurrentPhase,
+    updateDiagnostic,
     setEnvironmentMode,
     setGymWarmupFocus,
     toggleSound,
@@ -156,6 +158,7 @@ export function App() {
             assessments={state.assessments}
             streakDays={streakDays}
             adaptiveFlags={adaptiveFlags}
+            diagnosticVerdict={diagnosticVerdict}
             onSetEnvironmentMode={setEnvironmentMode}
             onSetGymWarmupFocus={setGymWarmupFocus}
             onToggleDrillComplete={toggleDrillComplete}
@@ -192,7 +195,11 @@ export function App() {
           <AssessmentView
             assessments={state.assessments}
             latestAssessment={latestAssessment}
+            diagnostic={state.diagnostic}
+            diagnosticVerdict={diagnosticVerdict}
+            onUpdateDiagnostic={updateDiagnostic}
             onSaveAssessment={addAssessment}
+            onStartTestDrill={openSingleDrill}
           />
         )}
       </main>

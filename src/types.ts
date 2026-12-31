@@ -115,6 +115,35 @@ export interface DailyCheckIn {
   sessionMinutes: number;
 }
 
+export interface DiagnosticProfile {
+  forearmPinpointLoad: 'untested' | 'none' | 'mild' | 'sharp';
+  quadPainLocation: 'untested' | 'thigh-hip' | 'tendon-kneecap' | 'deep-joint';
+  neckAffectsForearm: 'untested' | 'no' | 'yes';
+  nerveRedFlags: boolean; // numbness, tingling, electric zings, night throbbing, grip loss
+  retestLowerResponse: 'untested' | 'improved' | 'no-change' | 'worse';
+  retestUpperResponse: 'untested' | 'improved' | 'no-change' | 'worse';
+}
+
+export interface HypothesisScore {
+  id: 'left-aic' | 'bilateral-ext' | 'local-tendon' | 'cervical-neural';
+  title: string;
+  subtitle: string;
+  confidence: number; // 0-100
+  status: 'primary' | 'secondary' | 'unlikely' | 'red-flag';
+  evidenceFor: string[];
+  evidenceAgainst: string[];
+  actionPlan: string;
+}
+
+export interface DiagnosticVerdict {
+  overallStatus: 'unverified' | 'confirmed' | 'mixed' | 'challenged' | 'clinical-caution';
+  headline: string;
+  summary: string;
+  hypotheses: HypothesisScore[];
+  completedChecks: number;
+  totalChecks: number;
+}
+
 export interface AppState {
   currentPhase: PhaseId;
   environmentMode: EnvironmentMode;
@@ -122,5 +151,6 @@ export interface AppState {
   startDate: string;
   assessments: AssessmentRecord[];
   dailyLogs: Record<string, DailyCheckIn>; // keyed by YYYY-MM-DD
+  diagnostic: DiagnosticProfile;
   soundEnabled: boolean;
 }

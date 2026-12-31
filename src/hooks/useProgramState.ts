@@ -3,11 +3,13 @@ import {
   AppState,
   AssessmentRecord,
   DailyCheckIn,
+  DiagnosticProfile,
   EnvironmentMode,
   GymWarmupFocus,
   PhaseId,
   SymptomKey,
 } from '../types';
+import { DEFAULT_DIAGNOSTIC, evaluateDiagnostics } from '../utils/diagnostics';
 
 const STORAGE_KEY = 'rtf_personal_biomechanics_v1';
 
@@ -63,6 +65,7 @@ function createInitialState(): AppState {
         sessionMinutes: 0,
       },
     },
+    diagnostic: { ...DEFAULT_DIAGNOSTIC },
   };
 }
 
@@ -85,6 +88,7 @@ export function useProgramState() {
             ...parsed,
             environmentMode: parsed.environmentMode || 'home',
             gymWarmupFocus: parsed.gymWarmupFocus || 'lower',
+            diagnostic: { ...DEFAULT_DIAGNOSTIC, ...(parsed.diagnostic || {}) },
           };
         }
       }
@@ -205,8 +209,20 @@ export function useProgramState() {
     return flags;
   }, [todayLog.symptoms, latestAssessment]);
 
+  const diagnosticVerdict = useMemo(
+    () => evaluateDiagnostics(state.diagnostic, latestAssessment),
+    [state.diagnostic, latestAssessment]
+  );
+
   const setCurrentPhase = (phase: PhaseId) => {
     setState((prev) => ({ ...prev, currentPhase: phase }));
+  };
+
+  const updateDiagnostic = (patch: Partial<DiagnosticProfile>) => {
+    setState((prev) => ({
+      ...prev,
+      diagnostic: { ...prev.diagnostic, ...patch },
+    }));
   };
 
   const setEnvironmentMode = (environmentMode: EnvironmentMode) => {
@@ -357,7 +373,9 @@ export function useProgramState() {
     latestAssessment,
     streakDays,
     adaptiveFlags,
+    diagnosticVerdict,
     setCurrentPhase,
+    updateDiagnostic,
     setEnvironmentMode,
     setGymWarmupFocus,
     toggleSound,
